@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "author": "Aswin M",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+
+    { "type": "wokwi-dht22", "id": "dht", "top": -80, "left": 120 },
+
+    { "type": "wokwi-potentiometer", "id": "patient", "top": 120, "left": 120 },
+    { "type": "wokwi-potentiometer", "id": "light", "top": 200, "left": 120 },
+
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 280, "left": 120 },
+
+    { "type": "wokwi-led", "id": "ac", "top": -60, "left": -140, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "roomLight", "top": 0, "left": -140, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "alert", "top": 60, "left": -140, "attrs": { "color": "red" } },
+
+    { "type": "wokwi-buzzer", "id": "buzz", "top": 120, "left": -140 },
+
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -160, "left": 0, "attrs": { "pins": "i2c" } }
+  ],
+
+  "connections": [
+    [ "dht:VCC", "esp:3V3", "", [] ],
+    [ "dht:GND", "esp:GND", "", [] ],
+    [ "dht:SDA", "esp:4", "", [] ],
+
+    [ "patient:VCC", "esp:3V3", "", [] ],
+    [ "patient:GND", "esp:GND", "", [] ],
+    [ "patient:OUT", "esp:34", "", [] ],
+
+    [ "light:VCC", "esp:3V3", "", [] ],
+    [ "light:GND", "esp:GND", "", [] ],
+    [ "light:OUT", "esp:35", "", [] ],
+
+    [ "btn:1", "esp:5", "", [] ],
+    [ "btn:2", "esp:GND", "", [] ],
+
+    [ "esp:18", "ac:A", "", [] ],
+    [ "ac:C", "esp:GND", "", [] ],
+
+    [ "esp:19", "roomLight:A", "", [] ],
+    [ "roomLight:C", "esp:GND", "", [] ],
+
+    [ "esp:23", "alert:A", "", [] ],
+    [ "alert:C", "esp:GND", "", [] ],
+
+    [ "esp:22", "buzz:1", "", [] ],
+    [ "buzz:2", "esp:GND", "", [] ],
+
+    [ "lcd:VCC", "esp:5V", "", [] ],
+    [ "lcd:GND", "esp:GND", "", [] ],
+    [ "lcd:SDA", "esp:21", "", [] ],
+    [ "lcd:SCL", "esp:22", "", [] ]
+  ]
+}
